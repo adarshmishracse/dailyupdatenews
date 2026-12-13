@@ -15,8 +15,6 @@
     </nav>
     <nav class="sf-links" aria-label="{{ 'संसाधन' if lang == 'hi' else 'Resources' }}">
       <a href="{{ url(P ~ 'current-affairs/') }}">{{ L.archive }}</a>
-      <a href="{{ url(P ~ 'rss.xml') }}">RSS Feed</a>
-      <a href="{{ url('sitemap.xml') }}">Sitemap</a>
       {% for name, link in (cfg.social or {}).items() if link %}<a href="{{ link }}" rel="noopener me" target="_blank">{{ name|capitalize }}</a>{% endfor %}
     </nav>
   </div>
