@@ -338,8 +338,11 @@ def build() -> None:
                     ],
                 }
                 related = [r for r in items if r["id"] != it["id"] and (lang == "hi" or r["has_en"])][:6]
-                prev_it = items[idx - 1] if idx > 0 else None
-                next_it = items[idx + 1] if idx + 1 < len(items) else None
+                # prev/next only among items that have a page in this language
+                seq = [i for i in items if lang == "hi" or i["has_en"]]
+                pos = seq.index(it)
+                prev_it = seq[pos - 1] if pos > 0 else None
+                next_it = seq[pos + 1] if pos + 1 < len(seq) else None
                 alt_ok = lang == "en" or it["has_en"]
                 page = env.get_template("article.html").render(ctx(
                     lang,
