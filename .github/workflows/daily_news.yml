@@ -2,7 +2,8 @@ name: Daily Hindi News
 
 # Storage design (keeps the repository small forever):
 #   * main     -> only code/templates (generated files are git-ignored)
-#   * storage  -> the last RETENTION_DAYS (7) days of data/, pdfs/, assets/images/.
+#   * storage  -> all news text (data/, a few KB/day, kept forever for SEO) + the last
+#                 RETENTION_DAYS (7) days of pdfs/ and assets/images/ (the heavy part).
 #                 It is re-created as ONE fresh commit on every run and force-pushed,
 #                 so deleted days also vanish from git history — the repo never grows.
 #   * GitHub Pages is deployed from the build artifact, not from a branch.
@@ -51,7 +52,7 @@ jobs:
         with:
           ref: main   # always the code branch (never the storage branch)
 
-      - name: Restore stored data (last 7 days) from the storage branch
+      - name: Restore stored data from the storage branch
         run: |
           if git ls-remote --exit-code --heads origin "$STORAGE_BRANCH" >/dev/null; then
             git fetch --depth=1 origin "$STORAGE_BRANCH"
@@ -91,7 +92,7 @@ jobs:
         if: env.GENERATE == 'true'
         run: python -m playwright install --with-deps chromium
 
-      - name: Generate today's edition (+ delete editions older than 7 days)
+      - name: Generate today's edition (+ delete images/PDFs older than 7 days)
         if: env.GENERATE == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -125,7 +126,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -q -m "📰 storage: last 7 days ($(date +%F))"
+          git commit -q -m "📰 storage: news text + 7 days of images/PDFs ($(date +%F))"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:$STORAGE_BRANCH"
           echo "Storage size: $(du -sh . --exclude=.git | cut -f1)"
 

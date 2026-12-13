@@ -104,7 +104,7 @@ def load_dotenv(path: Path) -> None:
 load_dotenv(ROOT / ".env")
 
 TARGET_ITEMS = max(10, min(HARD_MAX_ITEMS, env_int("TARGET_ITEMS", 15)))
-# Keep only the last N days of editions (JSON, images, PDFs, pages) so the repo stays small. 0 = keep all.
+# Delete images + PDFs older than N days so the repo stays small (news text/pages are kept forever). 0 = keep all.
 RETENTION_DAYS = env_int("RETENTION_DAYS", 7)
 MIN_ITEMS = max(1, min(TARGET_ITEMS, env_int("MIN_ITEMS", 10)))
 MAX_AGE_HOURS = env_int("MAX_AGE_HOURS", 36)
@@ -1246,26 +1246,19 @@ def save_day(day: dict) -> None:
 
 
 def prune_old(today: date, keep_days: int) -> None:
-    """Storage limit: keep only the newest `keep_days` editions (JSON, images, PDFs).
-    Their HTML pages disappear too, because build_site rebuilds pages from the archive."""
+    """Storage limit: delete IMAGES and PDFs older than `keep_days` days (they are ~99% of the size).
+    The news text (data/archive/*.json, a few KB/day) and its article pages are kept forever for SEO;
+    old articles simply show the default brand image."""
     if keep_days <= 0:
         return
     cutoff = (today - timedelta(days=keep_days - 1)).isoformat()  # e.g. 7 -> today + 6 previous days
     date_re = re.compile(r"^(\d{4}-\d{2}-\d{2})")
-    # Safety: never delete the newest edition, even if generation failed for a whole week.
-    dates = sorted(m.group(1) for f in ARCHIVE_DIR.glob("*.json") if (m := date_re.match(f.name)))
-    if dates and dates[-1] < cutoff:
-        cutoff = dates[-1]
     removed: list[str] = []
 
     def old(name: str) -> bool:
         m = date_re.match(name)
         return bool(m) and m.group(1) < cutoff
 
-    for f in ARCHIVE_DIR.glob("*.json"):
-        if old(f.name):
-            f.unlink(missing_ok=True)
-            removed.append(f"data/archive/{f.name}")
     for f in PDF_DIR.glob("*.pdf"):
         if old(f.name):
             f.unlink(missing_ok=True)
@@ -1276,15 +1269,13 @@ def prune_old(today: date, keep_days: int) -> None:
                 shutil.rmtree(d, ignore_errors=True)
                 removed.append(f"assets/images/{d.name}/")
 
-    idx = read_json(ARCHIVE_DIR / "index.json", [])
-    write_json(ARCHIVE_DIR / "index.json", [e for e in idx if e.get("date", "") >= cutoff])
     pdfs = read_json(DATA_DIR / "pdfs.json", [])
     write_json(DATA_DIR / "pdfs.json", [e for e in pdfs if e.get("date", "") >= cutoff])
     if removed:
-        log.info("Retention (%d days): removed %d old file(s)/folder(s): %s",
+        log.info("Retention (%d days): removed %d old image folder(s)/PDF(s): %s",
                  keep_days, len(removed), ", ".join(removed[:10]) + (" …" if len(removed) > 10 else ""))
     else:
-        log.info("Retention (%d days): nothing older than %s", keep_days, cutoff)
+        log.info("Retention (%d days): no images/PDFs older than %s", keep_days, cutoff)
 
 
 def backfill_recent_english(today: date, days: int = 3, max_calls: int = 8) -> None:
@@ -1334,7 +1325,7 @@ def main() -> int:
                     help="Add English versions/slugs/keywords to an existing edition, then rebuild PDFs and site")
     ap.add_argument("--no-site", action="store_true", help="Skip building the static SEO pages")
     ap.add_argument("--prune-only", action="store_true",
-                    help=f"Only delete editions older than RETENTION_DAYS (now {RETENTION_DAYS}) and rebuild the site")
+                    help=f"Only delete images/PDFs older than RETENTION_DAYS (now {RETENTION_DAYS}) and rebuild the site")
     args = ap.parse_args()
     real_today = datetime.now(IST).date()
 

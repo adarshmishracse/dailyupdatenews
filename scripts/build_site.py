@@ -162,7 +162,8 @@ def localize(it: dict, lang: str, d: str) -> dict:
         "exam_notes": (en if use_en else it).get("exam_notes", ""),
         "social": (en if use_en else it).get("social") or {},
         "keywords": it.get("keywords", []),
-        "image": it.get("image", ""),
+        # Images are deleted after RETENTION_DAYS (storage limit): fall back to the brand image.
+        "image": it.get("image", "") if it.get("image") and (ROOT / it["image"]).is_file() else "assets/og-default.png",
         "source": source_display(it.get("source") or {}),
         "published": (it.get("source") or {}).get("published"),
         "has_en": bool(en),

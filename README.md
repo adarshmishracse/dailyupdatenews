@@ -206,24 +206,21 @@ Opening `index.html` directly via `file://` will not work, because browsers bloc
 
 ## 8. Storage and the 7-day cleanup
 
-The repository never grows, because only the **last 7 days** of content are kept:
+Images and PDFs are about 99% of the storage (~3.5 MB a day). The news text is only ~50 KB a day. So:
 
-| Branch | Contents |
+| What | How long it is kept |
 |---|---|
-| `main` | Code, templates and config only. Generated files are listed in `.gitignore` |
-| `storage` | The last 7 days of `data/`, `pdfs/` and `assets/images/` (about 25 MB) |
+| Images (`assets/images/`) and PDFs (`pdfs/`) | **7 days**, then deleted automatically |
+| News text (`data/archive/`) and every article page | **Forever.** This is good for SEO: Google sees 400+ new pages a month. Old articles show the default brand image |
 
-Each run does the following:
-1. It restores `storage`.
-2. It generates today's edition.
-3. It deletes every edition older than 7 days: the JSON, the images, the PDFs and their article pages.
-4. It **re-creates `storage` as a single fresh commit and force-pushes it.**
+There are two branches:
+- `main` holds the code only.
+- `storage` holds `data/`, `pdfs/` and `assets/images/`.
 
-Deleted days therefore also disappear from git history. (If you only deleted the files on `main`, git history would keep them forever.)
+Each run re-creates `storage` as **one fresh commit and force-pushes it**, so deleted images and PDFs also disappear from git history. Even after a year the repo stays at about 45 MB: ~20 MB of text plus ~25 MB of images and PDFs.
 
-- To change the number of days, add the repository variable `RETENTION_DAYS` (for example `15`). Set it to `0` to keep everything.
+- To change the number of days, add the repository variable `RETENTION_DAYS`. Set it to `0` to keep everything.
 - To clean up locally, run `python scripts/fetch_and_generate.py --prune-only`.
-- Article URLs older than 7 days stop existing. Google drops them from its index over time; the sitemap only ever lists live pages.
 
 ## 9. Content note
 
