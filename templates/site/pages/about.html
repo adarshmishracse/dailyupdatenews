@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% set title = "हमारे बारे में (About Us) | " ~ brand %}
+{% set description = brand ~ " — UPSC, SSC, बैंकिंग, रेलवे और राज्य PSC परीक्षाओं के लिए रोज़ाना करेंट अफेयर्स, सामान्य ज्ञान (GK) और मुफ़्त PDF, हिंदी व अंग्रेज़ी में।" %}
+{% block content %}
+<article class="article prose">
+  <h1>हमारे बारे में</h1>
+  <p><strong>{{ brand }}</strong> ({{ site_url | replace('https://', '') }}) प्रतियोगी परीक्षाओं की तैयारी करने वाले विद्यार्थियों के लिए एक निःशुल्क दैनिक करेंट अफेयर्स पोर्टल है। हर सुबह 6 बजे (IST) हम देश-विदेश की सबसे महत्वपूर्ण 10–15 खबरें चुनते हैं और उन्हें सरल हिंदी व अंग्रेज़ी में, मुख्य बिंदुओं और "परीक्षा दृष्टि" के साथ प्रस्तुत करते हैं।</p>
+  <h2>हमारा उद्देश्य</h2>
+  <p>UPSC, राज्य PSC, SSC, बैंकिंग, रेलवे और रक्षा परीक्षाओं के अभ्यर्थियों को कम समय में, भरोसेमंद और परीक्षा-उपयोगी करेंट अफेयर्स व सामान्य ज्ञान (GK) उपलब्ध कराना — साथ ही रोज़ का मैगज़ीन-शैली PDF, जिसे कभी भी डाउनलोड करके दोहराया जा सके।</p>
+  <h2>हमारी संपादकीय प्रक्रिया</h2>
+  <ul>
+    <li>खबरें केवल प्रतिष्ठित सार्वजनिक स्रोतों से ली जाती हैं — जैसे PIB (पत्र सूचना कार्यालय), The Hindu, Indian Express, BBC, Reuters आदि।</li>
+    <li>परीक्षा-प्रासंगिकता (राजव्यवस्था, अर्थव्यवस्था, अंतर्राष्ट्रीय संबंध, विज्ञान, पर्यावरण, सरकारी योजनाएँ) के आधार पर खबरों का चयन होता है।</li>
+    <li>हर खबर को AI-सहायता से अपने शब्दों में पुनर्लिखित किया जाता है और उसके साथ मूल स्रोत का लिंक दिया जाता है, ताकि पाठक स्वयं तथ्य जाँच सकें।</li>
+    <li>किसी त्रुटि की सूचना मिलने पर हम उसे शीघ्र सुधारते हैं — <a href="{{ url('contact/') }}">संपर्क करें</a>।</li>
+  </ul>
+  <hr>
+  <h2 lang="en">About Us</h2>
+  <div lang="en">
+    <p><strong>{{ brand }}</strong> is a free daily current-affairs portal for competitive-exam aspirants. Every morning at 6 AM IST we pick the 10–15 most important national and international stories and present them in simple Hindi and English, with key points and an exam perspective, plus a downloadable daily PDF.</p>
+    <p><strong>Editorial process:</strong> stories come only from reputable public sources (PIB, The Hindu, Indian Express, BBC, Reuters and others), are selected for exam relevance, rewritten with AI assistance in our own words, and always link to the original report so readers can verify every fact. Report an error via our <a href="{{ url('contact/') }}">contact page</a> and we will correct it promptly.</p>
+  </div>
+</article>
+{% endblock %}

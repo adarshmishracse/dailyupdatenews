@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="day-head" style="text-align:center;padding:4rem 0">
+  <p style="font-size:4rem;margin:0">🗞️</p>
+  <h1>404 — {{ L.not_found }} / Page not found</h1>
+  <p class="intro">यह पेज हटाया गया है या कभी था ही नहीं। This page was moved or never existed.</p>
+  <p><a class="btn primary" href="{{ url('') }}">{{ L.go_home }}</a> <a class="btn ghost" href="{{ url('en/') }}">English home</a></p>
+</section>
+{% endblock %}

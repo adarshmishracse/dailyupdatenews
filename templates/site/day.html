@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="day-head">
+  <p class="eyebrow">{{ date_label }}</p>
+  <h1>{{ heading }}</h1>
+  <p class="intro">{{ intro }}</p>
+  <div class="day-actions">
+    {% if pdf_file %}<a class="btn primary" href="{{ url(pdf_file) }}" target="_blank" rel="noopener">⬇️ {{ L.download_pdf }}</a>{% endif %}
+    {% if prev_day %}<a class="btn ghost" href="{{ url(('en/' if lang == 'en' else '') ~ 'current-affairs/' ~ prev_day ~ '/') }}">← {{ prev_day }}</a>{% endif %}
+    {% if next_day %}<a class="btn ghost" href="{{ url(('en/' if lang == 'en' else '') ~ 'current-affairs/' ~ next_day ~ '/') }}">{{ next_day }} →</a>{% endif %}
+  </div>
+</header>
+
+<ol class="day-list">
+  {% for it in items %}
+  <li class="day-item">
+    <a class="di-img" href="{{ url(it.path) }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ url(it.image) }}" alt="" width="1024" height="576" {% if loop.index > 2 %}loading="lazy"{% endif %}>
+    </a>
+    <div class="di-body">
+      <div class="chips">
+        <span class="num">{{ '%02d' % loop.index }}</span>
+        <span class="chip cat cat-{{ it.category_slug }}">{{ it.category_label }}</span>
+        {% for t in it.exam_tags[:2] %}<span class="chip exam">{{ t }}</span>{% endfor %}
+      </div>
+      <h2><a href="{{ url(it.path) }}">{{ it.headline }}</a></h2>
+      <p>{{ it.summary }}</p>
+      <ul class="mini-points">{% for k in it.key_points[:3] %}<li>{{ k }}</li>{% endfor %}</ul>
+      <a class="more" href="{{ url(it.path) }}">{{ L.read_more }} →</a>
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+
+<section class="box revision">
+  <h2>⚡ {{ L.quick_revision }}</h2>
+  <ol>{% for it in items %}<li><a href="{{ url(it.path) }}">{{ it.headline }}</a> — {{ it.key_points[0] }}</li>{% endfor %}</ol>
+</section>
+{% endblock %}

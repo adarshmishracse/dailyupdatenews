@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% set title = "अस्वीकरण (Disclaimer) | " ~ brand %}
+{% set description = brand ~ " अस्वीकरण — यह एक स्वतंत्र शैक्षिक वेबसाइट है, किसी सरकारी विभाग से संबद्ध नहीं।" %}
+{% block content %}
+<article class="article prose">
+  <h1>अस्वीकरण (Disclaimer)</h1>
+  <ul>
+    <li>{{ brand }} एक स्वतंत्र, शैक्षिक वेबसाइट है। इसका भारत सरकार, किसी राज्य सरकार, UPSC, SSC, IBPS, RRB या किसी भी सरकारी संस्था से कोई संबंध नहीं है।</li>
+    <li>यहाँ प्रकाशित सामग्री सार्वजनिक समाचार स्रोतों पर आधारित है और AI-सहायता से पुनर्लिखित की गई है। हम सटीकता का पूरा प्रयास करते हैं, फिर भी त्रुटियाँ संभव हैं। परीक्षा या किसी निर्णय से पहले आधिकारिक स्रोतों (जैसे pib.gov.in, सरकारी अधिसूचनाएँ) से तथ्यों की पुष्टि अवश्य करें।</li>
+    <li>हर लेख में मूल स्रोत का लिंक दिया गया है। समाचार के सर्वाधिकार उनके मूल प्रकाशकों के पास हैं।</li>
+    <li>चित्र AI द्वारा बनाए गए प्रतीकात्मक (illustrative) चित्र हैं, वास्तविक घटना की तस्वीरें नहीं।</li>
+    <li>इस वेबसाइट की जानकारी के उपयोग से होने वाली किसी भी हानि के लिए {{ brand }} उत्तरदायी नहीं होगा।</li>
+  </ul>
+  <hr>
+  <div lang="en">
+    <h2>Disclaimer (English)</h2>
+    <p>{{ brand }} is an independent educational website and is not affiliated with the Government of India, any State Government, UPSC, SSC, IBPS, RRB or any government body. Content is based on public news sources and rewritten with AI assistance; while we strive for accuracy, errors are possible — always verify facts with official sources before your exam or any decision. Every article links to its original source; news rights belong to the original publishers. Images are AI-generated illustrations, not photographs of real events. {{ brand }} is not liable for any loss arising from the use of this information.</p>
+  </div>
+</article>
+{% endblock %}

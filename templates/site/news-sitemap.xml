@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+{% for e in entries %}
+  <url>
+    <loc>{{ e.loc }}</loc>
+    <news:news>
+      <news:publication>
+        <news:name>{{ cfg.brand }}</news:name>
+        <news:language>{{ e.lang }}</news:language>
+      </news:publication>
+      <news:publication_date>{{ e.date }}</news:publication_date>
+      <news:title>{{ e.title }}</news:title>
+    </news:news>
+  </url>
+{% endfor %}
+</urlset>

@@ -1,0 +1,150 @@
+/* Custom styles layered on top of Tailwind (CDN). */
+
+:root {
+  --brand: #ea580c;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  /* Devanagari needs a little more line height than Latin text so matras never clip. */
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.45;
+}
+
+/* ---------- Category tabs ---------- */
+.tabs {
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+.tab-btn {
+  white-space: nowrap;
+  border-radius: 9999px;
+  padding: 0.4rem 0.95rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid rgb(226 232 240);
+  background: #fff;
+  color: rgb(51 65 85);
+  transition: all 0.15s ease;
+}
+.dark .tab-btn {
+  background: rgb(15 23 42);
+  border-color: rgb(30 41 59);
+  color: rgb(203 213 225);
+}
+.tab-btn:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+.tab-btn[aria-selected="true"] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+  box-shadow: 0 4px 14px -4px rgb(234 88 12 / 0.55);
+}
+.tab-btn .count {
+  margin-left: 0.35rem;
+  font-size: 0.72rem;
+  padding: 0 0.4rem;
+  border-radius: 9999px;
+  background: rgb(0 0 0 / 0.07);
+}
+.tab-btn[aria-selected="true"] .count {
+  background: rgb(255 255 255 / 0.25);
+}
+
+/* ---------- Cards ---------- */
+.news-card {
+  animation: card-in 0.35s ease both;
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+.news-card img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  width: 100%;
+  background: linear-gradient(135deg, #fed7aa, #c7d2fe);
+}
+.news-card .headline {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Expandable panels (smooth height animation via grid trick) */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+.panel > .panel-inner {
+  overflow: hidden;
+}
+.panel.open {
+  grid-template-rows: 1fr;
+}
+.toggle-btn[aria-expanded="true"] .chev {
+  transform: rotate(180deg);
+}
+.chev {
+  transition: transform 0.25s ease;
+}
+
+.key-points li::marker {
+  color: #16a34a;
+}
+
+mark.hl {
+  background: #fde68a;
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+.dark mark.hl {
+  background: #a16207;
+}
+
+/* ---------- Skeleton loader ---------- */
+.skeleton {
+  background: linear-gradient(90deg, rgb(226 232 240) 25%, rgb(241 245 249) 50%, rgb(226 232 240) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s infinite;
+}
+.dark .skeleton {
+  background: linear-gradient(90deg, rgb(30 41 59) 25%, rgb(51 65 85) 50%, rgb(30 41 59) 75%);
+  background-size: 200% 100%;
+}
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+
+/* ---------- Misc ---------- */
+#toTop.show,
+#toast.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  header, footer, #toTop, #pdf-section, .toggle-btn { display: none !important; }
+  .panel { grid-template-rows: 1fr !important; }
+}

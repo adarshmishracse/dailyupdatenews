@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% set title = "गोपनीयता नीति (Privacy Policy) | " ~ brand %}
+{% set description = brand ~ " की गोपनीयता नीति — कुकीज़, Google AdSense विज्ञापन, एनालिटिक्स और आपके डेटा अधिकारों की जानकारी।" %}
+{% block content %}
+<article class="article prose">
+  <h1>गोपनीयता नीति (Privacy Policy)</h1>
+  <p class="muted">अंतिम अपडेट / Last updated: {{ updated }}</p>
+
+  <h2>1. परिचय</h2>
+  <p>{{ brand }} ("हम") {{ site_url }} पर आपकी गोपनीयता का सम्मान करता है। यह नीति बताती है कि हम कौन-सी जानकारी एकत्र करते हैं और उसका उपयोग कैसे होता है।</p>
+
+  <h2>2. हम कौन-सी जानकारी एकत्र करते हैं</h2>
+  <p>हम कोई खाता (account) नहीं बनवाते और आपसे नाम, फ़ोन या पता नहीं माँगते। यदि आप हमें ईमेल करते हैं, तो केवल उत्तर देने के लिए आपका ईमेल पता उपयोग होता है। आपकी भाषा व थीम (लाइट/डार्क) की पसंद केवल आपके ब्राउज़र के localStorage में सहेजी जाती है।</p>
+
+  <h2>3. कुकीज़ और Google AdSense</h2>
+  <ul>
+    <li>इस वेबसाइट पर Google AdSense द्वारा विज्ञापन दिखाए जा सकते हैं। Google सहित तृतीय-पक्ष विक्रेता (third-party vendors) आपकी इस और अन्य वेबसाइटों की पिछली विज़िट के आधार पर विज्ञापन दिखाने के लिए कुकीज़ का उपयोग करते हैं।</li>
+    <li>Google की विज्ञापन कुकीज़ (जैसे DoubleClick/DART कुकी) के उपयोग से Google और उसके भागीदार आपकी विज़िट के आधार पर आपको विज्ञापन दिखा पाते हैं।</li>
+    <li>आप <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google विज्ञापन सेटिंग</a> पर जाकर वैयक्तिकृत (personalised) विज्ञापन बंद कर सकते हैं, या <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">www.aboutads.info</a> पर तृतीय-पक्ष विक्रेताओं की कुकीज़ से बाहर निकल (opt-out) सकते हैं।</li>
+    <li>Google डेटा का उपयोग कैसे करता है: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com/technologies/partner-sites</a></li>
+  </ul>
+
+  <h2>4. एनालिटिक्स</h2>
+  <p>वेबसाइट को बेहतर बनाने के लिए हम Google Analytics जैसी सेवाओं का उपयोग कर सकते हैं, जो कुकीज़ के माध्यम से गुमनाम (anonymous) आँकड़े—जैसे देखे गए पेज, डिवाइस प्रकार और अनुमानित स्थान—एकत्र करती हैं।</p>
+
+  <h2>5. बाहरी लिंक</h2>
+  <p>हमारे लेखों में मूल समाचार स्रोतों के लिंक होते हैं। उन वेबसाइटों की गोपनीयता नीतियों के लिए हम ज़िम्मेदार नहीं हैं।</p>
+
+  <h2>6. बच्चों की गोपनीयता</h2>
+  <p>हम जानबूझकर 13 वर्ष से कम आयु के बच्चों से कोई व्यक्तिगत जानकारी एकत्र नहीं करते।</p>
+
+  <h2>7. आपके अधिकार व सहमति</h2>
+  <p>हमारी वेबसाइट का उपयोग करके आप इस नीति से सहमत होते हैं। आप अपने ब्राउज़र की सेटिंग से कुकीज़ कभी भी हटा या ब्लॉक कर सकते हैं। किसी भी प्रश्न के लिए <a href="mailto:{{ cfg.contact_email }}">{{ cfg.contact_email }}</a> पर लिखें।</p>
+
+  <h2>8. नीति में बदलाव</h2>
+  <p>इस नीति में समय-समय पर बदलाव हो सकता है; नवीनतम संस्करण हमेशा इसी पेज पर रहेगा।</p>
+
+  <hr>
+  <div lang="en">
+    <h2>Privacy Policy (English)</h2>
+    <p>{{ brand }} does not require accounts and does not ask for your name, phone or address. If you email us, your address is used only to reply. Your language and theme preferences are stored only in your browser's localStorage.</p>
+    <p><strong>Advertising:</strong> Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visits to this site and/or other sites on the Internet. You may opt out of personalised advertising at <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>, or opt out of third-party vendors' cookies at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">www.aboutads.info</a>. See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data</a>.</p>
+    <p><strong>Analytics:</strong> we may use Google Analytics, which collects anonymous usage statistics through cookies.</p>
+    <p><strong>Children:</strong> we do not knowingly collect personal information from children under 13.</p>
+    <p><strong>Contact:</strong> <a href="mailto:{{ cfg.contact_email }}">{{ cfg.contact_email }}</a>. By using this website you consent to this policy, which may be updated from time to time on this page.</p>
+  </div>
+</article>
+{% endblock %}

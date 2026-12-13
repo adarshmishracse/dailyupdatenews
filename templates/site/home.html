@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" class="scroll-smooth">
+<head>
+{% include "_head.html" %}
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    corePlugins: { preflight: true },
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
+          serif: ['"Noto Serif Devanagari"', '"Noto Sans Devanagari"', 'serif'],
+        },
+        colors: {
+          brand: { 50: '#fff7ed', 100: '#ffedd5', 500: '#f97316', 600: '#ea580c', 700: '#c2410c', 900: '#7c2d12' },
+        },
+      },
+    },
+  };
+</script>
+<link rel="stylesheet" href="{{ url('style.css') }}">
+{% if lang == 'hi' %}
+<script>
+  // Visitors who chose English before go straight to the English edition (people only; crawlers keep /).
+  try { if (localStorage.getItem('lang') === 'en' && !/[?&]hi\b/.test(location.search)) location.replace('{{ url("en/") }}' + location.search + location.hash); } catch (e) {}
+</script>
+{% endif %}
+</head>
+<body class="page home bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen" data-lang="{{ lang }}">
+{% include "_header.html" %}
+
+<main class="max-w-7xl mx-auto px-4 py-5">
+  <!-- Hero -->
+  <section class="mb-5 rounded-2xl overflow-hidden bg-gradient-to-r from-indigo-950 via-indigo-800 to-brand-700 text-white p-5 sm:p-7 shadow-lg">
+    <div class="flex flex-col lg:flex-row lg:items-end gap-4 justify-between">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-brand-100/90">UPSC • {{ 'राज्य PSC' if lang == 'hi' else 'State PSC' }} • SSC • {{ 'बैंकिंग' if lang == 'hi' else 'Banking' }} • {{ 'रेलवे' if lang == 'hi' else 'Railway' }}</p>
+        <h1 class="font-serif font-extrabold text-2xl sm:text-3xl mt-1">
+          {% if lang == 'hi' %}आज का करेंट अफेयर्स {{ short_date }}{% else %}Today's Current Affairs {{ short_date }}{% endif %}
+        </h1>
+        <p id="editionMeta" class="text-sm text-indigo-100 mt-1">{{ date_label }}</p>
+      </div>
+      <div id="statChips" class="flex flex-wrap gap-2"></div>
+    </div>
+  </section>
+
+  <!-- Toolbar: search, edition picker, category tabs -->
+  <section class="mb-4 space-y-3" aria-label="{{ 'खोज व फ़िल्टर' if lang == 'hi' else 'Search and filters' }}">
+    <div class="flex gap-2">
+      <label class="relative flex-1">
+        <span class="sr-only">{{ 'खोजें' if lang == 'hi' else 'Search' }}</span>
+        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" autocomplete="off"
+          placeholder="{{ 'खबरें, विषय या टैग खोजें… (जैसे RBI, ISRO, संविधान)' if lang == 'hi' else 'Search news, topics or tags… (e.g. RBI, ISRO, Constitution)' }}"
+          class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 outline-none text-sm">
+      </label>
+      <select id="dateSelect" aria-label="{{ 'पिछले अंक' if lang == 'hi' else 'Previous editions' }}"
+        class="text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2 py-2 max-w-[8.5rem] sm:max-w-[12rem] outline-none">
+        <option value="">{{ 'आज का अंक' if lang == 'hi' else "Today's edition" }}</option>
+      </select>
+    </div>
+    <nav id="categoryTabs" class="tabs flex gap-2 overflow-x-auto pb-1 -mx-1 px-1" aria-label="{{ 'श्रेणियाँ' if lang == 'hi' else 'Categories' }}"></nav>
+  </section>
+
+  <p id="resultInfo" class="text-sm text-slate-500 dark:text-slate-400 mb-4" aria-live="polite"></p>
+
+  <!-- News grid: server-rendered for search engines, then enhanced by app.js -->
+  <section id="newsGrid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 items-start" aria-live="polite">
+    {% for it in items %}
+    <article id="{{ it.id }}" class="news-card flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+      <a href="{{ url(it.path) }}"><img src="{{ url(it.image) }}" alt="{{ it.headline }}" width="1024" height="576" {% if loop.index > 3 %}loading="lazy"{% endif %}></a>
+      <div class="p-4 sm:p-5">
+        <span class="text-xs font-bold">{{ it.category_label }}</span>
+        <h2 class="headline font-serif font-extrabold text-lg leading-snug my-2"><a href="{{ url(it.path) }}">{{ it.headline }}</a></h2>
+        <p class="text-[15px] text-slate-600 dark:text-slate-300">{{ it.summary }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+
+  <div id="emptyState" class="hidden text-center py-16">
+    <div class="text-5xl mb-3">🗞️</div>
+    <p class="font-semibold text-lg">{{ 'कोई खबर नहीं मिली' if lang == 'hi' else 'No stories found' }}</p>
+    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1" id="emptyHint"></p>
+  </div>
+
+  <p class="mt-6 text-center">
+    <a href="{{ url(today_path) }}" class="inline-block font-semibold px-5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500">
+      📅 {{ ('आज के सभी करेंट अफेयर्स एक पेज पर' if lang == 'hi' else "All of today's current affairs on one page") }} →
+    </a>
+  </p>
+
+  <!-- Daily PDF -->
+  <section id="pdf-section" class="mt-14 scroll-mt-24">
+    <div class="flex items-center gap-3 mb-4">
+      <span class="grid place-items-center w-10 h-10 rounded-xl bg-rose-100 text-rose-600 dark:bg-rose-950 dark:text-rose-300">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 15h6M9 18h4"/></svg>
+      </span>
+      <div>
+        <h2 class="font-serif font-extrabold text-2xl">{{ 'दैनिक करेंट अफेयर्स PDF' if lang == 'hi' else 'Daily Current Affairs PDF' }}</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">{{ 'मैगज़ीन-शैली PDF — एक क्लिक में देखें या डाउनलोड करें' if lang == 'hi' else 'Magazine-style PDF — view or download in one click' }}</p>
+      </div>
+    </div>
+    <div class="grid lg:grid-cols-3 gap-5">
+      <div id="todayPdf" class="lg:col-span-1"></div>
+      <div class="lg:col-span-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between px-5 py-3 border-b border-slate-200 dark:border-slate-800">
+          <h3 class="font-bold">{{ 'पिछले अंक (आर्काइव)' if lang == 'hi' else 'Previous editions (archive)' }}</h3>
+          <input id="pdfFilter" type="month" aria-label="{{ 'महीना चुनें' if lang == 'hi' else 'Choose month' }}" class="text-sm rounded-lg bg-slate-100 dark:bg-slate-800 px-2 py-1 outline-none">
+        </div>
+        <ul id="pdfList" class="divide-y divide-slate-100 dark:divide-slate-800 max-h-[26rem] overflow-y-auto"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- About block: helps readers (and search engines) understand the site -->
+  <section class="mt-14 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-7 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
+    {% if lang == 'hi' %}
+    <h2 class="font-serif font-extrabold text-xl text-slate-900 dark:text-white mb-2">{{ brand }} — करेंट अफेयर्स और सामान्य ज्ञान (GK) हिंदी में</h2>
+    <p class="mb-3">{{ brand }} पर हर सुबह 6 बजे <strong>आज का करेंट अफेयर्स</strong> प्रकाशित होता है — UPSC (IAS/IPS), राज्य PSC (UPPSC, BPSC, MPPSC, RPSC), SSC CGL/CHSL/MTS, बैंकिंग (IBPS PO/Clerk, SBI), रेलवे (RRB NTPC, Group D), रक्षा (NDA, CDS) तथा अन्य सरकारी नौकरी परीक्षाओं की तैयारी के लिए। हर खबर के साथ <strong>मुख्य बिंदु</strong>, <strong>परीक्षा दृष्टि</strong> (संबंधित स्टैटिक GK) और मूल स्रोत का लिंक मिलता है।</p>
+    <p class="mb-3">हम राजव्यवस्था, भारतीय अर्थव्यवस्था, अंतर्राष्ट्रीय संबंध, विज्ञान-प्रौद्योगिकी, अंतरिक्ष (ISRO), पर्यावरण, रक्षा, खेल और सरकारी योजनाओं से जुड़ी सबसे महत्वपूर्ण खबरें चुनते हैं। रोज़ का <strong>करेंट अफेयर्स PDF</strong> मुफ़्त डाउनलोड करें और <a class="text-brand-700 dark:text-brand-100 underline" href="{{ url('current-affairs/') }}">पिछले सभी अंक</a> तारीख़ के अनुसार दोहराएँ।</p>
+    <p>English में पढ़ना चाहते हैं? ऊपर <strong>🌐 English</strong> चुनें।</p>
+    {% else %}
+    <h2 class="font-serif font-extrabold text-xl text-slate-900 dark:text-white mb-2">{{ brand }} — Daily Current Affairs & General Knowledge (GK)</h2>
+    <p class="mb-3">{{ brand }} publishes <strong>today's current affairs</strong> every morning at 6 AM IST for UPSC (IAS/IPS), State PSC (UPPSC, BPSC, MPPSC, RPSC), SSC CGL/CHSL/MTS, Banking (IBPS PO/Clerk, SBI), Railway (RRB NTPC, Group D), Defence (NDA, CDS) and other government job exams. Every story comes with <strong>key points</strong>, an <strong>exam perspective</strong> (related static GK) and a link to the original source.</p>
+    <p class="mb-3">We cover polity, the Indian economy, international relations, science & technology, space (ISRO), environment, defence, sports and government schemes. Download the free <strong>daily current affairs PDF</strong> and revise <a class="text-brand-700 dark:text-brand-100 underline" href="{{ url('en/current-affairs/') }}">all previous editions</a> by date.</p>
+    <p>हिंदी में पढ़ना चाहते हैं? Choose <strong>🌐 हिंदी</strong> at the top.</p>
+    {% endif %}
+  </section>
+</main>
+
+{% include "_footer.html" %}
+
+<button id="toTop" type="button" aria-label="{{ 'ऊपर जाएँ' if lang == 'hi' else 'Back to top' }}"
+  class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-brand-600 text-white shadow-lg grid place-items-center opacity-0 pointer-events-none transition">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>
+</button>
+<div id="toast" role="status" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-slate-900 text-white text-sm shadow-lg opacity-0 pointer-events-none transition"></div>
+<script src="{{ url('app.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="article">
+  <header class="a-head">
+    <div class="chips">
+      <span class="chip cat cat-{{ it.category_slug }}">{{ it.category_label }}</span>
+      {% for t in it.exam_tags %}<span class="chip exam">🎯 {{ t }}</span>{% endfor %}
+      {% if it.viral %}<span class="chip viral">🔥 {{ L.trending }}</span>{% endif %}
+    </div>
+    <h1>{{ it.headline }}</h1>
+    <p class="a-meta">
+      <time datetime="{{ published }}">{{ date_label }}</time>
+      <span>•</span><span>{{ L.by }} <a href="{{ url('about/') }}">{{ L.desk }}</a></span>
+      <span>•</span><span>{{ it.read_min }} {{ L.min_read }}</span>
+    </p>
+  </header>
+
+  {% if it.image %}
+  <figure class="a-fig">
+    <img src="{{ url(it.image) }}" alt="{{ it.headline }}" width="1024" height="576" fetchpriority="high">
+  </figure>
+  {% endif %}
+
+  <p class="lead">{{ it.summary }}</p>
+  <div class="a-body">
+    {% for p in it.paragraphs %}<p>{{ p }}</p>{% endfor %}
+  </div>
+
+  <section class="box points">
+    <h2>✅ {{ L.key_points }}</h2>
+    <ul>{% for k in it.key_points %}<li>{{ k }}</li>{% endfor %}</ul>
+  </section>
+
+  {% if it.exam_notes %}
+  <section class="box examv">
+    <h2>🎯 {{ L.exam_view }}</h2>
+    <p>{{ it.exam_notes }}</p>
+  </section>
+  {% endif %}
+
+  {% if it.social.hook or it.social.caption %}
+  <details class="box creator">
+    <summary>🎬 {{ L.creator }}</summary>
+    <div class="creator-body">
+      <p class="lbl">⚡ {{ L.hook }}</p>
+      <p class="hook">{{ it.social.hook }}</p>
+      <p class="lbl">✍️ {{ L.caption }}</p>
+      <p>{{ it.social.caption }}</p>
+      <p class="tags-line">{{ it.social.hashtags|join(' ') }}</p>
+      <button type="button" class="btn dark copy-btn" data-copy="{{ it.social.hook }}&#10;&#10;{{ it.social.caption }}&#10;&#10;{{ it.social.hashtags|join(' ') }}">📋 {{ L.copy }}</button>
+    </div>
+  </details>
+  {% endif %}
+
+  <section class="source-box">
+    <p class="src-line">
+      <strong>{{ L.source }}:</strong> {{ it.source.name }}
+      {% if it.source.url %}
+      — <a href="{{ it.source.url }}" target="_blank" rel="nofollow noopener noreferrer" title="{{ it.source.url }}">{{ it.source.shown }} ↗</a>
+      {% if it.source.via_gn %}<small>({{ L.via_gn }})</small>{% endif %}
+      {% endif %}
+    </p>
+    {% if it.source.url %}<a class="btn ghost" href="{{ it.source.url }}" target="_blank" rel="nofollow noopener noreferrer">🔍 {{ L.verify }}</a>{% endif %}
+  </section>
+
+  {% if it.keywords %}
+  <section class="topics">
+    <h2>{{ L.topics }}</h2>
+    <div class="chips">{% for k in it.keywords %}<span class="chip kw">#{{ k }}</span>{% endfor %}</div>
+  </section>
+  {% endif %}
+
+  <section class="share">
+    <span>{{ L.share }}:</span>
+    <a class="sh wa" href="https://wa.me/?text={{ (it.headline ~ ' ' ~ canonical)|urlencode }}" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="sh tg" href="https://t.me/share/url?url={{ canonical|urlencode }}&text={{ it.headline|urlencode }}" target="_blank" rel="noopener">Telegram</a>
+    <a class="sh fb" href="https://www.facebook.com/sharer/sharer.php?u={{ canonical|urlencode }}" target="_blank" rel="noopener">Facebook</a>
+    <a class="sh x" href="https://twitter.com/intent/tweet?url={{ canonical|urlencode }}&text={{ it.headline|urlencode }}" target="_blank" rel="noopener">X</a>
+    <button type="button" class="sh cp copy-btn" data-copy="{{ canonical }}">🔗 {{ L.copy }}</button>
+  </section>
+
+  {% if pdf_file %}
+  <a class="pdf-cta" href="{{ url(pdf_file) }}" target="_blank" rel="noopener">
+    <span class="pdf-ico">PDF</span>
+    <span><strong>{{ L.download_pdf }}</strong><small>{{ L.pdf_desc }}</small></span>
+  </a>
+  {% endif %}
+
+  <nav class="prevnext">
+    {% if prev_it %}<a href="{{ url(prev_it.path) }}"><small>← {{ L.prev }}</small>{{ prev_it.headline|trunc(80) }}</a>{% else %}<span></span>{% endif %}
+    {% if next_it %}<a class="next" href="{{ url(next_it.path) }}"><small>{{ L.next }} →</small>{{ next_it.headline|trunc(80) }}</a>{% endif %}
+  </nav>
+</article>
+
+{% if related %}
+<section class="related">
+  <h2>{{ L.related }}</h2>
+  <div class="grid">
+    {% for r in related %}
+    <a class="card" href="{{ url(r.path) }}">
+      <img src="{{ url(r.image) }}" alt="{{ r.headline }}" width="1024" height="576" loading="lazy">
+      <span class="card-body">
+        <span class="chip cat cat-{{ r.category_slug }}">{{ r.category_label }}</span>
+        <strong>{{ r.headline }}</strong>
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

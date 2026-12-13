@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% set title = "नियम व शर्तें (Terms of Use) | " ~ brand %}
+{% set description = brand ~ " वेबसाइट के उपयोग के नियम व शर्तें।" %}
+{% block content %}
+<article class="article prose">
+  <h1>नियम व शर्तें (Terms of Use)</h1>
+  <ol>
+    <li>इस वेबसाइट की सामग्री केवल व्यक्तिगत, शैक्षिक और गैर-व्यावसायिक उपयोग के लिए है।</li>
+    <li>दैनिक PDF को आप निजी अध्ययन के लिए डाउनलोड और साझा कर सकते हैं; बिना अनुमति इसे बेचना या अपने नाम से पुनः प्रकाशित करना वर्जित है।</li>
+    <li>"वीडियो क्रिएटर हुक" अनुभाग की पंक्तियाँ आप अपने वीडियो/पोस्ट में उपयोग कर सकते हैं; तथ्यों की पुष्टि करना आपकी ज़िम्मेदारी है।</li>
+    <li>हम किसी भी समय सामग्री, सेवा या इन शर्तों में बदलाव कर सकते हैं।</li>
+    <li>इन शर्तों पर भारत के कानून लागू होंगे।</li>
+  </ol>
+  <p>प्रश्नों के लिए: <a href="mailto:{{ cfg.contact_email }}">{{ cfg.contact_email }}</a></p>
+  <hr>
+  <div lang="en">
+    <h2>Terms of Use (English)</h2>
+    <p>Content on this website is for personal, educational, non-commercial use. You may download and share the daily PDF for private study, but may not sell it or republish it under your own name without permission. Lines from the "Video Creator Hook" section may be used in your own videos/posts; verifying facts is your responsibility. We may change content, services or these terms at any time. These terms are governed by the laws of India. Questions: <a href="mailto:{{ cfg.contact_email }}">{{ cfg.contact_email }}</a>.</p>
+  </div>
+</article>
+{% endblock %}

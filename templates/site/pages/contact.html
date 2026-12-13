@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% set title = "संपर्क करें (Contact Us) | " ~ brand %}
+{% set description = brand ~ " से संपर्क करें — सुझाव, त्रुटि की सूचना, विज्ञापन या सहयोग के लिए। Contact " ~ brand ~ " for feedback, corrections or partnerships." %}
+{% block content %}
+<article class="article prose">
+  <h1>संपर्क करें</h1>
+  <p>सुझाव, किसी खबर में त्रुटि की सूचना, कॉपीराइट संबंधी अनुरोध, विज्ञापन या सहयोग के लिए हमें ईमेल करें। हम सामान्यतः 2–3 कार्य-दिवसों में उत्तर देते हैं।</p>
+  <p class="contact-mail">📧 <a href="mailto:{{ cfg.contact_email }}">{{ cfg.contact_email }}</a></p>
+  <p>कृपया त्रुटि की सूचना देते समय संबंधित लेख का लिंक अवश्य भेजें।</p>
+  <hr>
+  <h2 lang="en">Contact Us</h2>
+  <p lang="en">For feedback, corrections, copyright requests, advertising or partnerships, email us at <a href="mailto:{{ cfg.contact_email }}">{{ cfg.contact_email }}</a>. We usually reply within 2–3 working days. When reporting an error, please include the link to the article.</p>
+  {% if cfg.social.telegram or cfg.social.youtube or cfg.social.instagram %}
+  <h2>सोशल मीडिया / Social</h2>
+  <p>{% for name, link in cfg.social.items() if link %}<a class="btn ghost" href="{{ link }}" target="_blank" rel="noopener me">{{ name|capitalize }}</a> {% endfor %}</p>
+  {% endif %}
+</article>
+{% endblock %}

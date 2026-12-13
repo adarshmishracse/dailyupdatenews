@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>{{ title }}</title>
+    <link>{{ link }}</link>
+    <description>{{ description }}</description>
+    <language>{{ 'hi-in' if lang == 'hi' else 'en-in' }}</language>
+    <lastBuildDate>{{ build_date }}</lastBuildDate>
+    <atom:link href="{{ self_url }}" rel="self" type="application/rss+xml"/>
+{% for it in items %}
+    <item>
+      <title>{{ it.title }}</title>
+      <link>{{ it.link }}</link>
+      <guid isPermaLink="true">{{ it.link }}</guid>
+      <pubDate>{{ rfc822(it.date) }}</pubDate>
+      <category>{{ it.category }}</category>
+      <description>{{ it.desc }}</description>
+      <media:content url="{{ it.image }}" medium="image" type="image/jpeg"/>
+    </item>
+{% endfor %}
+  </channel>
+</rss>

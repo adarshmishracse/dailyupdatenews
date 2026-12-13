@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+{% include "_head.html" %}
+</head>
+<body class="page">
+{% include "_header.html" %}
+<main class="wrap">
+  {% if crumbs %}
+  <nav class="crumbs" aria-label="breadcrumb">
+    {% for name, path in crumbs %}{% if not loop.last %}<a href="{{ url(path) }}">{{ name }}</a><span aria-hidden="true">›</span>{% else %}<span aria-current="page">{{ name }}</span>{% endif %}{% endfor %}
+  </nav>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+{% include "_footer.html" %}
+</body>
+</html>

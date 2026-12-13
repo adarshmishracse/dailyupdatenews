@@ -1,0 +1,25 @@
+{% set P = 'en/' if lang == 'en' else '' %}
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-about">
+      <strong>{{ brand }}</strong>
+      <p>{{ cfg.tagline_hi if lang == 'hi' else cfg.tagline_en }}</p>
+      <p class="sf-note">{{ L.footer_note }}</p>
+    </div>
+    <nav class="sf-links" aria-label="{{ 'जानकारी' if lang == 'hi' else 'Information' }}">
+      <a href="{{ url('about/') }}">{{ 'हमारे बारे में' if lang == 'hi' else 'About Us' }}</a>
+      <a href="{{ url('contact/') }}">{{ 'संपर्क करें' if lang == 'hi' else 'Contact' }}</a>
+      <a href="{{ url('privacy-policy/') }}">{{ 'गोपनीयता नीति' if lang == 'hi' else 'Privacy Policy' }}</a>
+      <a href="{{ url('disclaimer/') }}">{{ 'अस्वीकरण' if lang == 'hi' else 'Disclaimer' }}</a>
+      <a href="{{ url('terms/') }}">{{ 'नियम व शर्तें' if lang == 'hi' else 'Terms of Use' }}</a>
+    </nav>
+    <nav class="sf-links" aria-label="{{ 'संसाधन' if lang == 'hi' else 'Resources' }}">
+      <a href="{{ url(P ~ 'current-affairs/') }}">{{ L.archive }}</a>
+      <a href="{{ url(P ~ 'rss.xml') }}">RSS Feed</a>
+      <a href="{{ url('sitemap.xml') }}">Sitemap</a>
+      {% for name, link in (cfg.social or {}).items() if link %}<a href="{{ link }}" rel="noopener me" target="_blank">{{ name|capitalize }}</a>{% endfor %}
+    </nav>
+  </div>
+  <p class="sf-copy">© {{ year }} {{ brand }} • {{ site_url | replace('https://', '') }}</p>
+</footer>
+<script src="{{ url('assets/site.js') }}" defer></script>
