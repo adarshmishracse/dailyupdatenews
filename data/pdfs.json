@@ -1,0 +1,62 @@
+[
+  {
+    "date": "2026-12-19",
+    "date_hindi": "19 दिसंबर 2026, शनिवार",
+    "date_en": "19 December 2026, Saturday",
+    "file": "pdfs/2026-12-19.pdf",
+    "size_kb": 1586,
+    "count": 15,
+    "file_en": "pdfs/2026-12-19-en.pdf",
+    "size_kb_en": 1091
+  },
+  {
+    "date": "2026-12-18",
+    "date_hindi": "18 दिसंबर 2026, शुक्रवार",
+    "date_en": "18 December 2026, Friday",
+    "file": "pdfs/2026-12-18.pdf",
+    "size_kb": 1320,
+    "count": 15,
+    "file_en": "pdfs/2026-12-18-en.pdf",
+    "size_kb_en": 835
+  },
+  {
+    "date": "2026-12-17",
+    "date_hindi": "17 दिसंबर 2026, गुरुवार",
+    "date_en": "17 December 2026, Thursday",
+    "file": "pdfs/2026-12-17.pdf",
+    "size_kb": 1045,
+    "count": 9,
+    "file_en": "pdfs/2026-12-17-en.pdf",
+    "size_kb_en": 657
+  },
+  {
+    "date": "2026-12-16",
+    "date_hindi": "16 दिसंबर 2026, बुधवार",
+    "date_en": "16 December 2026, Wednesday",
+    "file": "pdfs/2026-12-16.pdf",
+    "size_kb": 1426,
+    "count": 15,
+    "file_en": "pdfs/2026-12-16-en.pdf",
+    "size_kb_en": 928
+  },
+  {
+    "date": "2026-12-15",
+    "date_hindi": "15 दिसंबर 2026, मंगलवार",
+    "date_en": "15 December 2026, Tuesday",
+    "file": "pdfs/2026-12-15.pdf",
+    "size_kb": 1009,
+    "count": 10,
+    "file_en": "pdfs/2026-12-15-en.pdf",
+    "size_kb_en": 607
+  },
+  {
+    "date": "2026-12-13",
+    "date_hindi": "13 दिसंबर 2026, रविवार",
+    "date_en": "13 December 2026, Sunday",
+    "file": "pdfs/2026-12-13.pdf",
+    "size_kb": 1581,
+    "count": 15,
+    "file_en": "pdfs/2026-12-13-en.pdf",
+    "size_kb_en": 986
+  }
+]
